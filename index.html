@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دراجتي | Darajati </title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-dark: #0f172a;
+            --accent: #2563eb;
+        }
+        
+        body { 
+            font-family: 'Alexandria', sans-serif; 
+            background-color: #fafafa; 
+            color: var(--primary-dark);
+            scroll-behavior: auto;
+        }
+
+        /* شريط علوي زجاجي */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* تأثيرات البطاقات الفاخرة */
+        .premium-card {
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+        
+        @media (min-width: 768px) {
+            .premium-card {
+                border-radius: 28px;
+            }
+        }
+
+        .premium-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.08);
+            border-color: rgba(0, 0, 0, 0.08);
+        }
+
+        .bike-img-container {
+            position: relative;
+            height: 240px; 
+            overflow: hidden;
+            background: #f1f5f9;
+        }
+        
+        @media (min-width: 768px) {
+            .bike-img-container {
+                height: 280px; 
+            }
+        }
+
+        .bike-img {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .premium-card:hover .bike-img {
+            transform: scale(1.08);
+        }
+
+        /* أزرار التصنيفات */
+        .cat-btn {
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .cat-btn.active {
+            background-color: var(--primary-dark);
+            color: #ffffff;
+            border-color: var(--primary-dark);
+            box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.4);
+        }
+
+        /* زر فاخر */
+        .btn-luxury {
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-luxury:hover {
+            box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.3);
+            transform: scale(1.02);
+        }
+
+        /* النافذة المنبثقة (Modal) */
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900 flex flex-col min-h-screen">
+
+    <header class="glass-nav fixed w-full top-0 z-40 transition-all duration-300 py-3 md:py-4">
+        <div class="container mx-auto px-4 md:px-6 flex justify-between items-center">
+            <div class="text-xl md:text-2xl font-bold flex items-center gap-3 tracking-tight">
+                <img src="assets/logo.jpg" alt="شعار دراجتي" class="w-10 h-10 md:w-12 md:h-12 rounded-lg md:rounded-xl object-cover shadow-lg border border-slate-800">
+                <span>دراجتي</span>
+            </div>
+            <nav class="hidden md:flex gap-8 font-medium text-sm text-slate-600">
+                <a href="#" class="text-slate-900 font-semibold">الرئيسية</a>
+                <a href="#collection" class="hover:text-slate-900 transition-colors">التشكيلة</a>
+                
+            </nav>
+            <a href="#collection" class="hidden md:inline-block bg-slate-100 hover:bg-slate-200 text-slate-900 px-6 py-2.5 rounded-full text-sm font-semibold transition-colors">
+                تصفح المتجر
+            </a>
+        </div>
+    </header>
+
+    <section class="pt-28 md:pt-32 pb-12 md:pb-16 px-4 md:px-8 max-w-[1600px] mx-auto w-full">
+        <div class="bg-slate-900 rounded-[2rem] md:rounded-[3rem] overflow-hidden relative min-h-[60vh] md:min-h-[75vh] flex items-center shadow-2xl">
+            <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&q=80&w=2000" alt="Premium Bike" class="absolute inset-0 w-full h-full object-cover opacity-50 mix-blend-overlay">
+            
+            <div class="absolute inset-0 bg-gradient-to-l from-slate-900/95 via-slate-900/70 to-transparent"></div>
+            
+            <div class="container mx-auto px-5 md:px-16 relative z-10 text-white w-full py-12 md:py-0">
+                <div class="max-w-2xl">
+                    <span class="inline-block py-1.5 px-4 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs md:text-sm font-medium mb-4 md:mb-6 tracking-wider">
+                        مجموعة 2026 الجديدة
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold mb-4 md:mb-6 leading-snug md:leading-[1.1] tracking-tight">
+                       المتجر الأول<br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400 font-light">للدراجات بالجزائر</span>
+                    </h1>
+                    <p class="text-base md:text-xl text-slate-300 mb-8 md:mb-10 font-light leading-relaxed">
+                        اكتشف مجموعتنا الحصرية من الدراجات الهوائية. صُممت لتوفر لك الأداء الاستثنائي والراحة التامة مع تصميم يخطف الأنظار.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#collection" class="bg-white text-slate-900 px-6 py-3 md:px-8 md:py-4 rounded-full text-sm md:text-base font-bold hover:bg-slate-100 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                            اكتشف التشكيلة
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="collection" class="py-12 md:py-20 container mx-auto px-4 md:px-6 max-w-[1400px]">
+        <div class="text-center mb-10 md:mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-3 md:mb-4 tracking-tight text-slate-900">التشكيلة المتميزة</h2>
+            <p class="text-sm md:text-base text-slate-500 max-w-xl mx-auto leading-relaxed">اختر التصنيف الذي يناسب أسلوبك في القيادة، واستمتع بتجربة تسوق سلسة.</p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2 md:gap-4 mb-12 md:mb-16" id="category-buttons">
+            <button onclick="filterBikes('all')" class="cat-btn active bg-slate-900 text-white px-5 py-2 md:px-8 md:py-3 rounded-full text-xs md:text-sm font-semibold whitespace-nowrap">الكل</button>
+            <button onclick="filterBikes('racing')" class="cat-btn bg-white text-slate-600 px-5 py-2 md:px-8 md:py-3 rounded-full text-xs md:text-sm font-semibold hover:bg-slate-50 whitespace-nowrap">دراجات سباق</button>
+            <button onclick="filterBikes('speed')" class="cat-btn bg-white text-slate-600 px-5 py-2 md:px-8 md:py-3 rounded-full text-xs md:text-sm font-semibold hover:bg-slate-50 whitespace-nowrap">دراجات سرعات</button>
+            <button onclick="filterBikes('mountain')" class="cat-btn bg-white text-slate-600 px-5 py-2 md:px-8 md:py-3 rounded-full text-xs md:text-sm font-semibold hover:bg-slate-50 whitespace-nowrap">دراجات جبلية</button>
+            <button onclick="filterBikes('classic')" class="cat-btn bg-white text-slate-600 px-5 py-2 md:px-8 md:py-3 rounded-full text-xs md:text-sm font-semibold hover:bg-slate-50 whitespace-nowrap">كلاسيكية للندن</button>
+        </div>
+
+        <div id="bikes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10">
+            </div>
+    </section>
+
+    <div id="order-modal" class="fixed inset-0 modal-overlay z-50 flex items-center justify-center p-4 md:p-6">
+        <div class="modal-content bg-white w-full max-w-lg rounded-[1.5rem] md:rounded-[2rem] shadow-2xl relative overflow-hidden flex flex-col max-h-[90vh]">
+            
+            <button onclick="closeModal()" class="absolute top-4 left-4 w-8 h-8 md:w-10 md:h-10 bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-500 rounded-full flex items-center justify-center transition-colors z-10">
+                <i class="fa-solid fa-xmark text-base md:text-lg"></i>
+            </button>
+            
+            <div class="p-6 md:p-10 overflow-y-auto">
+                <div class="text-center mb-6 md:mb-8 mt-2 md:mt-0">
+                    <span class="text-[10px] md:text-xs font-bold text-slate-400 tracking-widest uppercase mb-1 md:mb-2 block">تأكيد الشراء</span>
+                    <h3 class="text-xl md:text-2xl font-bold text-slate-900">أكمل طلبك الآن</h3>
+                </div>
+                
+                <div class="flex items-center gap-3 md:gap-5 mb-6 md:mb-8 bg-slate-50 p-3 md:p-4 rounded-xl md:rounded-2xl border border-slate-100">
+                    <div class="w-20 h-20 md:w-24 md:h-24 rounded-lg md:rounded-xl overflow-hidden bg-white shadow-sm flex-shrink-0">
+                        <img id="modal-bike-img" src="" alt="Bike" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h4 id="modal-bike-title" class="font-bold text-slate-900 text-base md:text-lg leading-tight mb-1">اسم الدراجة</h4>
+                        <span class="inline-block bg-slate-900 text-white text-[10px] md:text-xs px-2 py-1 rounded font-medium mb-1" id="modal-bike-category">تصنيف</span>
+                        <p id="modal-bike-price" class="text-emerald-600 font-bold text-lg md:text-xl"></p>
+                    </div>
+                </div>
+
+                <form id="order-form" onsubmit="submitOrder(event)">
+                    <input type="hidden" id="selected-bike-id">
+                    
+                    <div class="space-y-4 md:space-y-5">
+                        <div>
+                            <label class="block text-slate-600 text-xs md:text-sm font-semibold mb-1.5 md:mb-2 ml-1">الاسم بالكامل</label>
+                            <input type="text" id="customer-name" required class="w-full px-4 py-3 md:px-5 md:py-4 bg-slate-50 border border-slate-200 rounded-lg md:rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition-all text-sm md:text-base text-slate-800 placeholder-slate-400" placeholder="أدخل اسمك الكريم">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-slate-600 text-xs md:text-sm font-semibold mb-1.5 md:mb-2 ml-1">عنوان التوصيل بالتفصيل</label>
+                            <input type="text" id="customer-address" required class="w-full px-4 py-3 md:px-5 md:py-4 bg-slate-50 border border-slate-200 rounded-lg md:rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition-all text-sm md:text-base text-slate-800 placeholder-slate-400" placeholder="المدينة، الحي، الشارع، رقم المبنى">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full mt-6 md:mt-8 bg-[#25D366] hover:bg-[#1ebd5b] text-white font-bold py-3.5 md:py-4 px-6 rounded-lg md:rounded-xl transition-all shadow-[0_8px_20px_rgba(37,211,102,0.3)] hover:shadow-[0_12px_25px_rgba(37,211,102,0.4)] flex items-center justify-center gap-2 md:gap-3 text-base md:text-lg">
+                        <i class="fa-brands fa-whatsapp text-xl md:text-2xl"></i>
+                        تأكيد وإرسال
+                    </button>
+                    <p class="text-center text-[10px] md:text-xs text-slate-400 mt-3 md:mt-4 flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-shield-halved"></i> سيتم توجيهك بأمان إلى الواتساب
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-white border-t border-slate-100 py-8 md:py-12 mt-auto">
+        <div class="container mx-auto px-6 text-center">
+            <div class="w-14 h-14 md:w-16 md:h-16 mx-auto mb-4 md:mb-5 rounded-xl overflow-hidden shadow-lg border border-slate-800">
+                <img src="assets/logo.jpg" alt="شعار دراجتي" class="w-full h-full object-cover">
+            </div>
+            <p class="text-slate-900 font-bold mb-1 md:mb-2 text-base md:text-lg tracking-wide">دراجتي - DARAJATI</p>
+            <p class="text-slate-400 text-xs md:text-sm">&copy; 2026 جميع الحقوق محفوظة لمتجر دراجتي.</p>
+        </div>
+    </footer>
+
+    <script>
+        // === ⚠️ ضع رقم الواتساب الخاص بك هنا (مفتاح الدولة بدون أصفار ثم الرقم) ===
+        const whatsappNumber = "213XXXXXXXXX"; 
+
+        const bikesData = [
+            {
+                id: 1,
+                title: "سيرفيلو بي 5 - إصدار حصري",
+                category: "racing",
+                categoryName: "دراجة سباق",
+                price: "2,450DZD",
+                image: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&q=80&w=800",
+                specs: ["إطار كاربون فايبر فائق الخفة", "نظام تغيير سرعات إلكتروني", "تصميم ديناميكي هوائي متقدم"]
+            },
+            {
+                id: 2,
+                title: "تريك إيموندا إس إل",
+                category: "speed",
+                categoryName: "دراجة سرعات",
+                price: "1,800DZD",
+                image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&q=80&w=800",
+                specs: ["فرامل قرصية هيدروليكية دقيقة", "إطارات ملساء لسرعة قصوى", "مقود مريح للقيادة الطويلة"]
+            },
+            {
+                id: 3,
+                title: "سانتا كروز هاي تاور",
+                category: "mountain",
+                categoryName: "دراجة جبلية",
+                price: "3,200DZD",
+                image: "https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&q=80&w=800",
+                specs: ["مساعدات روك شوكس احترافية", "هيكل صلب ممتص للصدمات", "إطارات عريضة لثبات مثالي"]
+            },
+            {
+                id: 4,
+                title: "أوربان كلاسيك ليمتد",
+                category: "classic",
+                categoryName: "دراجة كلاسيكية",
+                price: "850DZD",
+                image: "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&q=80&w=800",
+                specs: ["مقعد جلد إيطالي طبيعي", "تصميم عتيق بلون نحاسي", "مثالية للتنقل داخل المدينة"]
+            },
+            {
+                id: 5,
+                title: "بينا ريلو دوجما",
+                category: "racing",
+                categoryName: "دراجة سباق",
+                price: "4,100DZD",
+                image: "https://images.unsplash.com/photo-1552553907-7484df6248e3?auto=format&fit=crop&q=80&w=800",
+                specs: ["الدراجة المفضلة للأبطال", "وزن إجمالي 6.8 كجم", "دقة متناهية في التوجيه"]
+            },
+            {
+                id: 6,
+                title: "سبيد ماستر برو",
+                category: "speed",
+                categoryName: "دراجة سرعات",
+                price: "1,100DZD",
+                image: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&q=80&w=800",
+                specs: ["24 سرعة شيمانو ألتيكرا", "هيكل ألمنيوم مقاوم للصدأ", "تصميم رياضي عصري"]
+            }
+        ];
+
+        const bikesGrid = document.getElementById('bikes-grid');
+        const modalOverlay = document.getElementById('order-modal');
+
+        function renderBikes(bikes) {
+            bikesGrid.innerHTML = '';
+            bikes.forEach(bike => {
+                const specsHTML = bike.specs.map(spec => `
+                    <li class="flex items-start gap-2 text-xs md:text-sm text-slate-500">
+                        <i class="fa-solid fa-check text-slate-300 mt-1 text-[10px] md:text-xs"></i> 
+                        <span class="leading-relaxed">${spec}</span>
+                    </li>
+                `).join('');
+
+                const card = `
+                    <div class="premium-card flex flex-col h-full">
+                        <div class="bike-img-container">
+                            <img src="${bike.image}" alt="${bike.title}" class="bike-img w-full h-full object-cover">
+                            <div class="absolute top-3 right-3 md:top-4 md:right-4 bg-white/90 backdrop-blur text-slate-900 text-xs md:text-sm font-bold px-3 py-1.5 md:px-4 md:py-2 rounded-full shadow-sm">
+                                ${bike.price}
+                            </div>
+                        </div>
+                        <div class="p-5 md:p-8 flex flex-col flex-grow">
+                            <span class="text-[10px] md:text-xs font-bold text-slate-400 mb-1 md:mb-2">${bike.categoryName}</span>
+                            <h3 class="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-slate-900 tracking-tight leading-snug">${bike.title}</h3>
+                            <ul class="mb-6 md:mb-8 flex-grow flex flex-col gap-2">
+                                ${specsHTML}
+                            </ul>
+                            <button onclick="openModal(${bike.id})" class="btn-luxury w-full py-3 md:py-4 rounded-lg md:rounded-xl font-bold flex justify-center items-center gap-2 md:gap-3 text-sm md:text-base">
+                                <span>طلب الدراجة</span>
+                                <i class="fa-solid fa-arrow-left-long"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                bikesGrid.innerHTML += card;
+            });
+        }
+
+        function filterBikes(category) {
+            const buttons = document.querySelectorAll('.cat-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active', 'bg-slate-900', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-600');
+            });
+            event.currentTarget.classList.remove('bg-white', 'text-slate-600');
+            event.currentTarget.classList.add('active', 'bg-slate-900', 'text-white');
+
+            if (category === 'all') {
+                renderBikes(bikesData);
+            } else {
+                renderBikes(bikesData.filter(bike => bike.category === category));
+            }
+        }
+
+        function openModal(bikeId) {
+            const bike = bikesData.find(b => b.id === bikeId);
+            if (!bike) return;
+
+            document.getElementById('modal-bike-img').src = bike.image;
+            document.getElementById('modal-bike-title').innerText = bike.title;
+            document.getElementById('modal-bike-category').innerText = bike.categoryName;
+            document.getElementById('modal-bike-price').innerText = bike.price;
+            document.getElementById('selected-bike-id').value = bike.id;
+
+            modalOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto'; 
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('customer-name').value;
+            const address = document.getElementById('customer-address').value;
+            const bikeId = parseInt(document.getElementById('selected-bike-id').value);
+            const bike = bikesData.find(b => b.id === bikeId);
+
+            const message = `*طلب شراء جديد من الموقع* 🛒%0A%0A` +
+                            `*تفاصيل المنتج:*%0A` +
+                            `▪️ الموديل: ${bike.title}%0A` +
+                            `▪️ السعر: ${bike.price}%0A%0A` +
+                            `*بيانات العميل:*%0A` +
+                            `👤 الاسم: ${name}%0A` +
+                            `📍 العنوان: ${address}%0A%0A` +
+                            `يرجى تأكيد توفر الطلب، شكراً لكم.`;
+
+            window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+            
+            closeModal();
+            document.getElementById('order-form').reset();
+        }
+
+        // Custom smooth scroll with easing (works for up and down)
+        (function(){
+            const header = document.querySelector('header');
+            function getHeaderOffset(){
+                return header ? header.offsetHeight + 12 : 12;
+            }
+
+            function easeInOutCubic(t){ return t<0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2; }
+
+            function animateScrollTo(targetY, duration = 600){
+                const startY = window.pageYOffset;
+                const distance = targetY - startY;
+                const startTime = performance.now();
+
+                return new Promise(resolve => {
+                    function step(now){
+                        const elapsed = now - startTime;
+                        const t = Math.min(1, elapsed / duration);
+                        const eased = easeInOutCubic(t);
+                        window.scrollTo(0, Math.round(startY + distance * eased));
+                        if (t < 1) requestAnimationFrame(step);
+                        else resolve();
+                    }
+                    requestAnimationFrame(step);
+                });
+            }
+
+            function smoothScrollToHash(hash){
+                try{
+                    const target = document.querySelector(hash);
+                    if (!target) return;
+                    const top = target.getBoundingClientRect().top + window.pageYOffset - getHeaderOffset();
+                    animateScrollTo(top, 700);
+                }catch(err){ /* ignore invalid selectors */ }
+            }
+
+            document.querySelectorAll('a[href^="#"]').forEach(a => {
+                const href = a.getAttribute('href');
+                if (!href || href === '#') return;
+                a.addEventListener('click', function(e){
+                    e.preventDefault();
+                    smoothScrollToHash(href);
+                });
+            });
+        })();
+
+        modalOverlay.addEventListener('click', function(e) {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        renderBikes(bikesData);
+    </script>
+</body>
+</html>
